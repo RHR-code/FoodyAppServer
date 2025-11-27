@@ -27,7 +27,12 @@ async function run() {
     const foodCollection = db.collection("Foods");
 
     app.get("/foods", async (req, res) => {
-      const result = await foodCollection.find().toArray();
+      const email = req.query.email;
+      const query = {};
+      if (email) {
+        query.email = email;
+      }
+      const result = await foodCollection.find(query).toArray();
       res.send(result);
     });
     app.get("/foods/:id", async (req, res) => {
